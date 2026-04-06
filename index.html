@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informe Técnico CETA - Rider Cristian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;500;800&display=swap');
+
+        :root {
+            --neon-blue: #00f2ff;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #020617;
+        }
+
+        .font-scanner { font-family: 'Orbitron', sans-serif; }
+
+        .terminal-grid {
+            background-image:
+                linear-gradient(to right, rgba(30, 41, 59, 0.5) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.5) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .scanline {
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 242, 255, 0.2), transparent);
+            position: absolute;
+            top: -100px;
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+
+        .brand-preview {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 0.9rem;
+            border: 1px solid rgba(0, 242, 255, 0.12);
+            background:
+                radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), transparent 40%),
+                linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 1));
+        }
+
+        .brand-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.94;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .brand-card:hover .brand-preview img {
+            transform: scale(1.04);
+            opacity: 1;
+        }
+
+        .brand-preview::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.15) 45%, rgba(2, 6, 23, 0));
+            pointer-events: none;
+        }
+
+        .brand-chip {
+            position: absolute;
+            left: 0.85rem;
+            top: 0.75rem;
+            z-index: 1;
+            padding: 0.22rem 0.45rem;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            color: #67e8f9;
+            background: rgba(2, 6, 23, 0.78);
+            border: 1px solid rgba(34, 211, 238, 0.18);
+        }
+
+        .brand-card {
+            min-height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-8 terminal-grid">
+    <div class="max-w-7xl mx-auto space-y-6">
+        <header class="relative glass-card border-t-4 border-cyan-500 rounded-xl p-8 overflow-hidden shadow-[0_0_20px_rgba(0,242,255,0.1)]">
+            <div class="scanline"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-5xl font-black tracking-tighter text-cyan-400 uppercase font-scanner drop-shadow-md">
+                        Módulos de Encendido
+                    </h1>
+                    <p class="text-slate-500 font-bold text-xs mt-2 tracking-[0.4em] uppercase">
+                        Informe Técnico
+                    </p>
+                </div>
+                <div class="bg-slate-900/80 p-4 border-l-2 border-cyan-500">
+                    <p class="text-[10px] text-cyan-500 font-black tracking-widest">ESTUDIANTE:</p>
+                    <p class="text-white font-bold text-sm uppercase">Rider Cristian Fernandez Sahonero</p>
+                    <p class="text-slate-500 text-[10px]">Inst. de Enseñanza Automotriz “CETA”</p>
+                    <p class="text-slate-500 text-[10px]">303 M</p>
+                </div>
+            </div>
+        </header>
+
+        <section id="seccion-teoria" class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-lg">
+            <h2 class="text-xl font-black text-white uppercase mb-4 flex items-center gap-2">
+                <span class="w-2 h-6 bg-blue-500"></span> Principio de Funcionamiento
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6 text-sm leading-relaxed text-slate-300">
+                <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                    <h3 class="text-orange-400 font-black mb-2 uppercase tracking-tighter">Señales Analógicas / Antiguas</h3>
+                    <p>
+                        En estos sistemas el distribuidor y el módulo de encendido trabajan con captador magnético o señal generada por el distribuidor.
+                        El avance puede depender de mecanismos centrífugos y de vacío. Son sistemas anteriores al control total de la ECU.
+                    </p>
+                </div>
+                <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                    <h3 class="text-emerald-400 font-black mb-2 uppercase tracking-tighter">Señales Digitales / Electrónicas</h3>
+                    <p>
+                        En estos sistemas la ECU o PCM calcula el tiempo de encendido usando señales del motor y manda la orden al igniter o al módulo.
+                        Permiten mejor control del avance, dwell y diagnóstico del encendido.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div id="vista-inicio" class="space-y-6">
+            <div class="bg-slate-800 rounded-xl p-4 shadow-lg border border-slate-700">
+                <input
+                    type="text"
+                    id="input-busqueda"
+                    placeholder="BUSCAR MARCA POR NOMBRE..."
+                    class="w-full bg-slate-900 border border-slate-600 rounded-lg px-5 py-4 text-blue-400 placeholder-slate-500 focus:ring-2 focus:ring-blue-500 outline-none transition-all uppercase font-bold text-sm tracking-widest"
+                />
+            </div>
+
+            <div id="contenedor-marcas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <div id="vista-marca" class="hidden">
+            <section class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-2xl space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-4 gap-4">
+                    <h2 id="titulo-marca" class="text-3xl font-black text-blue-400 uppercase italic font-scanner"></h2>
+                    <button onclick="volverInicio()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-md text-[10px] font-black uppercase transition">← Volver al Índice</button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6" id="contenedor-tipos"></div>
+            </section>
+        </div>
+
+        <div id="vista-ficha" class="hidden">
+            <div class="flex gap-2 mb-4">
+                <button onclick="volverAMarca()" id="btn-volver-marca" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 rounded-lg font-black text-[10px] uppercase border border-slate-700">← Volver</button>
+                <button onclick="volverInicio()" class="flex-1 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-black text-[10px] uppercase border border-blue-400">Inicio</button>
+            </div>
+
+            <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden shadow-2xl terminal-grid">
+                <div class="bg-slate-900/90 p-6 border-b border-blue-900/50 backdrop-blur">
+                    <h2 id="ficha-marca-nombre" class="text-4xl font-black text-white font-scanner uppercase"></h2>
+                    <span id="ficha-tipo-badge" class="inline-block mt-2 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest"></span>
+                </div>
+
+                <div class="p-6 space-y-8">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="aspect-video bg-slate-950 rounded-xl border-2 border-slate-700 overflow-hidden relative shadow-inner">
+                            <img
+                                id="ficha-imagen"
+                                src="/static/img/sistemas/default.png"
+                                alt="Sistema de encendido"
+                                class="w-full h-full object-cover opacity-90"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='/static/img/sistemas/default.png';"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent pointer-events-none"></div>
+                            <div class="absolute top-3 left-3">
+                                <span id="ficha-imagen-chip" class="inline-flex items-center px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.18em] bg-slate-950/80 text-cyan-300 border border-cyan-400/20">
+                                    Vista técnica real
+                                </span>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full p-5">
+                                <h4 class="text-blue-400 font-black uppercase text-xs"></h4>
+                                <p class="text-[10px] text-slate-400 mt-2 italic uppercase"></p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-blue-500/5 p-4 rounded border-r-4 border-blue-500">
+                                <h4 class="text-[10px] font-black text-blue-400 uppercase mb-2">Análisis de Operación</h4>
+                                <p id="ficha-concepto" class="text-sm text-slate-300 leading-tight"></p>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-black text-blue-400 uppercase mb-2">Sistema Real</h4>
+                                <p id="ficha-sistema" class="text-sm text-slate-300"></p>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-black text-blue-400 uppercase mb-2">Modelos Aplicables</h4>
+                                <div id="ficha-modelos" class="flex flex-wrap gap-2"></div>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-black text-blue-400 uppercase mb-2">Notas Técnicas</h4>
+                                <p id="ficha-notas" class="text-sm text-slate-300"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-black uppercase tracking-tighter flex items-center gap-2 text-blue-400">
+                            IDENTIFICACIÓN DE TERMINALES / CONEXIONES
+                        </h3>
+                        <div id="ficha-terminales" class="grid sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const crearPlantillaMarca = (nombre) => ({
+            marca: nombre,
+            tipos: [
+                {
+                    tipo: "Analógico",
+                    sistema: "Sistema Analógico por definir",
+                    concepto: "Descripción del funcionamiento analógico para esta marca...",
+                    modelos: ["Modelo Ejemplo 1", "Modelo Ejemplo 2"],
+                    notas: "Observaciones técnicas del sistema analógico.",
+                    terminales: [
+                        { nombre: "TERM 1", significado: "Descripción terminal 1" },
+                        { nombre: "TERM 2", significado: "Descripción terminal 2" }
+                    ]
+                },
+                {
+                    tipo: "Digital",
+                    sistema: "Sistema Digital por definir",
+                    concepto: "Descripción del funcionamiento digital (ECU/PCM) para esta marca...",
+                    modelos: ["Modelo Ejemplo 1", "Modelo Ejemplo 2"],
+                    notas: "Observaciones técnicas del sistema digital.",
+                    terminales: [
+                        { nombre: "TERM 1", significado: "Descripción terminal 1" },
+                        { nombre: "TERM 2", significado: "Descripción terminal 2" }
+                    ]
+                }
+            ]
+        });
+
+        const marcas = [
+            {
+                marca: "Toyota",
+                tipos: [
+                    {
+                        tipo: "Analógico",
+                        sistema: "Sistema antiguo con distribuidor, generador de señal e igniter",
+                        concepto: "Sistema Toyota de encendido con distribuidor donde el generador de señal dentro del distribuidor trabaja junto con el igniter y la bobina. La chispa se reparte mecánicamente desde el distribuidor y el control corresponde a un sistema anterior al manejo total por ECU.",
+                        modelos: ["Toyota con distribuidor e igniter", "Motores Toyota T antiguos", "Aplicaciones previas a DIS/COP"],
+                        notas: "En el material abierto se observa el circuito real con ignition coil & igniter, signal generator y distributor. Para este bloque se muestran conexiones principales reales del sistema, no un pinout inventado de un módulo genérico.",
+                        terminales: [
+                            { nombre: "COIL (+)", significado: "Positivo de la bobina de encendido" },
+                            { nombre: "COIL (-)", significado: "Negativo primario de la bobina controlado por el igniter" },
+                            { nombre: "IGNITER", significado: "Módulo que conmuta la corriente primaria de la bobina" },
+                            { nombre: "SIGNAL GENERATOR", significado: "Generador de señal dentro del distribuidor" },
+                            { nombre: "DISTRIBUTOR", significado: "Elemento que reparte la chispa a cada bujía" },
+                            { nombre: "IG SW / B+", significado: "Alimentación desde llave de ignición hacia el sistema" }
+                        ]
+                    },
+                    {
+                        tipo: "Digital",
+                        sistema: "Sistema ESA con igniter / bobina controlada por ECU",
+                        concepto: "La ECU calcula el momento de encendido y envía la señal IGT al igniter. El igniter conmuta la corriente del primario de la bobina para generar la chispa y devuelve la señal IGF como confirmación del encendido.",
+                        modelos: ["Toyota Corolla 3ZZ-FE", "Toyota con sistema ESA", "Modelos con igniter y control ECM"],
+                        notas: "En Toyota digital son típicas las señales IGT e IGF. También aparecen NE y G/G1 como referencias de posición y velocidad del motor según el sistema.",
+                        terminales: [
+                            { nombre: "+B", significado: "Alimentación positiva de batería o ignición al sistema" },
+                            { nombre: "IGT", significado: "Señal de disparo enviada por la ECU al igniter" },
+                            { nombre: "IGF", significado: "Señal de confirmación del encendido enviada de regreso a la ECU" },
+                            { nombre: "NE", significado: "Señal de velocidad o posición del motor" },
+                            { nombre: "G / G1", significado: "Señal de referencia de posición o fase" },
+                            { nombre: "GND", significado: "Masa o tierra del sistema" }
+                        ]
+                    }
+                ]
+            },
+            {
+                marca: "Ford",
+                tipos: [
+                    {
+                        tipo: "Analógico",
+                        sistema: "Ford Duraspark II con distribuidor y módulo separado",
+                        concepto: "Sistema Ford Duraspark II de encendido electrónico temprano. El distribuidor genera la señal para el módulo y el sistema usa avance centrífugo y por vacío. El módulo interrumpe la corriente de la bobina para producir la chispa.",
+                        modelos: ["Ford con Duraspark II", "Aplicaciones con distribuidor", "Modelos previos a TFI-IV"],
+                        notas: "El manual describe Duraspark II como sistema breakless con módulo separado, distribuidor, avance por vacío y avance centrífugo. En el diagrama se observan conexiones de RUN, START, BAT y TACH TEST dentro del sistema real.",
+                        terminales: [
+                            { nombre: "RUN", significado: "Alimentación del sistema en posición de marcha" },
+                            { nombre: "START", significado: "Señal de arranque del sistema" },
+                            { nombre: "BAT", significado: "Alimentación desde batería hacia bobina/sistema" },
+                            { nombre: "TACH TEST", significado: "Punto de prueba o referencia para tacómetro" },
+                            { nombre: "DISTRIBUTOR STATOR", significado: "Captador/estator del distribuidor que entrega la señal al módulo" },
+                            { nombre: "IGNITION MODULE", significado: "Módulo Duraspark II que conmuta el primario de la bobina" }
+                        ]
+                    },
+                    {
+                        tipo: "Digital",
+                        sistema: "Sistema Ford TFI-IV (Thick Film Ignition)",
+                        concepto: "El sensor Hall del distribuidor genera la señal PIP. La PCM usa esa referencia para calcular el avance y envía la orden por SPOUT. El módulo TFI dispara la bobina. Según la versión, el pin 4 funciona como START o como IDM.",
+                        modelos: ["Ford con sistema TFI-IV", "Modelos con distribuidor Hall", "Aplicaciones EEC-IV"],
+                        notas: "En TFI existen variantes Push Start y CCD. En una, el pin 4 funciona como START; en otra, ese mismo pin se usa como IDM para diagnóstico.",
+                        terminales: [
+                            { nombre: "PIP", significado: "Profile Ignition Pickup, señal generada por el sensor Hall del distribuidor" },
+                            { nombre: "SPOUT", significado: "Spark Output, señal de control de chispa enviada por la PCM" },
+                            { nombre: "START", significado: "Entrada de arranque en algunas versiones del módulo TFI" },
+                            { nombre: "IDM", significado: "Ignition Diagnostic Monitor, señal de monitoreo o diagnóstico" },
+                            { nombre: "COIL-", significado: "Negativo de la bobina de encendido" },
+                            { nombre: "GND", significado: "Masa o tierra del sistema" }
+                        ]
+                    }
+                ]
+            },
+            {
+          
+                    
+
+    marca: "Nissan",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Módulo de encendido Hitachi con distribuidor óptico (ECCS)",
+            concepto: "Sistema Nissan con distribuidor que incorpora sensor óptico (CAS). El módulo de encendido recibe señales del distribuidor y conmuta el negativo de la bobina para generar la chispa.",
+            modelos: [
+                "Nissan Sentra B13",
+                "Nissan Tsuru GA16",
+                "Nissan SR20DE antiguos"
+            ],
+            notas: "El distribuidor óptico Nissan genera señales de ángulo (1° y 180°). El módulo Hitachi utiliza estas señales para el control del encendido.",
+            terminales: [
+                { nombre: "B", significado: "Alimentación positiva del módulo (12V)" },
+                { nombre: "C", significado: "Salida hacia el negativo de la bobina de encendido" },
+                { nombre: "E", significado: "Tierra o masa del módulo" },
+                { nombre: "R", significado: "Señal de referencia del sensor óptico (REF)" },
+                { nombre: "G", significado: "Señal de posición del sensor óptico (POS)" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Nissan sistema DIS / ECU control directo (bobinas individuales)",
+            concepto: "Sistema moderno Nissan donde la ECU controla directamente las bobinas de encendido sin módulo independiente. Utiliza sensores CKP y CMP para sincronización precisa.",
+            modelos: [
+                "Nissan Altima QR25",
+                "Nissan X-Trail QR20",
+                "Nissan Sentra modernos"
+            ],
+            notas: "En sistemas modernos Nissan no existe módulo externo; la ECU controla directamente la bobina mediante señal de disparo.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo enviada por la ECU" },
+                { nombre: "GND", significado: "Tierra de la bobina" },
+                { nombre: "SIGNAL RETURN", significado: "Retorno o referencia de señal hacia ECU (en algunos sistemas)" }
+            ]
+        }
+    ]
+},
+
+            {
+    marca: "Chevrolet",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "GM / Chevrolet HEI de 4 terminales",
+            concepto: "Sistema High Energy Ignition (HEI) no controlado por computadora. El módulo recibe la señal del captador magnético del distribuidor y conmuta directamente el primario de la bobina para producir la chispa.",
+            modelos: [
+                "Chevrolet con HEI de distribuidor",
+                "Aplicaciones GM carburadas",
+                "Modelos anteriores a EST"
+            ],
+            notas: "En el módulo HEI de 4 terminales se identifican B, C, G y W. Es un sistema clásico de GM con distribuidor y módulo interno.",
+            terminales: [
+                { nombre: "B", significado: "Alimentación positiva del módulo / conexión a B+" },
+                { nombre: "C", significado: "Salida del módulo hacia el negativo primario de la bobina" },
+                { nombre: "G", significado: "Entrada del captador magnético (pickup coil)" },
+                { nombre: "W", significado: "Entrada complementaria del captador magnético / referencia del pickup" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "GM / Chevrolet Delco EST",
+            concepto: "En el sistema Delco EST el módulo de encendido dentro del distribuidor trabaja con el ECM. El ECM controla el dwell y el avance de chispa mediante señales electrónicas procesadas por el módulo IC.",
+            modelos: [
+                "Chevrolet / GM con Delco EST",
+                "Aplicaciones TBI y TPI",
+                "Modelos con ECM y distribuidor electrónico"
+            ],
+            notas: "En la documentación del sistema Delco EST aparecen señales entre ECM y módulo como Ignition Control Signal, Reference High, Bypass y Reference Low.",
+            terminales: [
+                { nombre: "IC", significado: "Ignition Control Signal, señal de control de encendido desde el ECM" },
+                { nombre: "REF HI", significado: "Ignition Control Reference High, referencia alta hacia ECM" },
+                { nombre: "BYPASS", significado: "Línea de bypass para cambiar de modo base a control ECM" },
+                { nombre: "REF LO", significado: "Ignition Control Reference Low, referencia baja / retorno del sistema" },
+                { nombre: "COIL", significado: "Conexión del módulo hacia la bobina de encendido" },
+                { nombre: "GND", significado: "Masa o tierra del sistema" }
+            ]
+        }
+    ]
+},
+
+{
+    marca: "Mitsubishi",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Mitsubishi módulo J121/J722T con distribuidor",
+            concepto: "Sistema de encendido Mitsubishi con módulo externo y distribuidor. El módulo recibe la señal del captador y controla la conmutación del primario de la bobina.",
+            modelos: [
+                "Mitsubishi Lancer 4G13",
+                "Mitsubishi Mirage",
+                "Motores 4G15 antiguos"
+            ],
+            notas: "Los módulos Mitsubishi J121/J722T son comunes en sistemas con distribuidor y sensor inductivo o Hall.",
+            terminales: [
+                { nombre: "IG+", significado: "Alimentación positiva del sistema de encendido" },
+                { nombre: "IG-", significado: "Salida hacia el negativo de la bobina" },
+                { nombre: "GND", significado: "Masa del módulo" },
+                { nombre: "PICKUP", significado: "Señal proveniente del sensor del distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Mitsubishi DIS (Distributorless Ignition System)",
+            concepto: "Sistema sin distribuidor donde la ECU controla directamente bobinas dobles o individuales. Usa sensores CKP y CMP para sincronización.",
+            modelos: [
+                "Mitsubishi Lancer 4G63",
+                "Mitsubishi Outlander",
+                "Motores 4B11"
+            ],
+            notas: "En sistemas Mitsubishi modernos la ECU controla el encendido directamente sin módulo externo separado.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "TRIG", significado: "Señal de disparo enviada por la ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "FEEDBACK", significado: "Señal de retorno o monitoreo del encendido (según modelo)" }
+            ]
+        }
+    ]
+},
+
+{
+    marca: "Honda",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Honda distribuidor interno con igniter (ICM)",
+            concepto: "Sistema Honda donde el módulo de encendido (ICM) está dentro del distribuidor. Recibe señales del CKP, TDC y CYL y controla el disparo de la bobina.",
+            modelos: [
+                "Honda Civic 90s",
+                "Honda Accord antiguos",
+                "Motores D15, D16, B16"
+            ],
+            notas: "Honda usa múltiples sensores dentro del distribuidor: CKP (crank), TDC (top dead center) y CYL (cilindro). El igniter controla el negativo de la bobina.",
+            terminales: [
+                { nombre: "IGP", significado: "Alimentación positiva del sistema de encendido" },
+                { nombre: "IG-", significado: "Salida hacia el negativo de la bobina" },
+                { nombre: "CKP", significado: "Señal del sensor de cigüeñal interno" },
+                { nombre: "TDC", significado: "Señal de punto muerto superior" },
+                { nombre: "CYL", significado: "Señal de identificación de cilindro" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Honda COP (coil on plug) control ECU",
+            concepto: "Sistema moderno Honda donde la ECU controla directamente cada bobina individual. Usa sensores CKP y CMP para sincronización.",
+            modelos: [
+                "Honda Civic moderno",
+                "Honda CR-V",
+                "Motores i-VTEC"
+            ],
+            notas: "Las bobinas individuales tienen alimentación constante y señal de disparo desde la ECU.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "IGT", significado: "Señal de disparo desde la ECU" },
+                { nombre: "GND", significado: "Tierra de la bobina" },
+                { nombre: "IGF", significado: "Señal de retroalimentación (en algunos modelos)" }
+            ]
+        }
+    ]
+},
+         {
+    marca: "Mazda",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Mazda distribuidor con módulo integrado (Hitachi)",
+            concepto: "Sistema Mazda con distribuidor y módulo de encendido integrado. Utiliza sensor inductivo o Hall para generar la señal de disparo.",
+            modelos: [
+                "Mazda 323",
+                "Mazda Protegé",
+                "Motores B6, B8"
+            ],
+            notas: "Mazda utiliza módulos Hitachi similares a Nissan, con captador dentro del distribuidor.",
+            terminales: [
+                { nombre: "B", significado: "Alimentación positiva del módulo" },
+                { nombre: "C", significado: "Salida hacia el negativo de la bobina" },
+                { nombre: "G", significado: "Señal del captador (pickup)" },
+                { nombre: "E", significado: "Masa o tierra del módulo" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Mazda DIS / ECU control directo",
+            concepto: "Sistema sin distribuidor donde la ECU controla directamente bobinas dobles o individuales mediante sensores CKP y CMP.",
+            modelos: [
+                "Mazda 3",
+                "Mazda 6",
+                "Motores Skyactiv"
+            ],
+            notas: "En sistemas Mazda modernos la ECU controla directamente el encendido sin módulo independiente.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "TRIG", significado: "Señal de disparo desde la ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "FEEDBACK", significado: "Señal de retorno del encendido (según modelo)" }
+            ]
+        }
+    ]
+},
+            {
+    marca: "Volkswagen",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Volkswagen TSZ-H con sensor Hall",
+            concepto: "Sistema transistorizado sin contactos. El sensor Hall del distribuidor entrega pulsos al módulo TSZ-H, y este conmuta la corriente del primario de la bobina para generar la chispa.",
+            modelos: [
+                "Volkswagen Golf Mk2",
+                "Volkswagen con TSZ-H",
+                "Aplicaciones anteriores a Digifant completo"
+            ],
+            notas: "El sistema TSZ-H usa sensor Hall, módulo de conmutación y bobina. En la representación del sistema se identifican claramente los terminales 1 y 15 de la bobina.",
+            terminales: [
+                { nombre: "15", significado: "Positivo de bobina / alimentación desde ignición" },
+                { nombre: "1", significado: "Negativo primario de bobina controlado por el módulo" },
+                { nombre: "HALL", significado: "Señal del sensor Hall del distribuidor hacia el módulo" },
+                { nombre: "31", significado: "Masa o tierra del sistema" },
+                { nombre: "4", significado: "Salida de alta tensión desde bobina hacia distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Volkswagen Digifant",
+            concepto: "El sistema Digifant integra el control de inyección y encendido. La ECU usa la señal del Hall sender y controla el evento de encendido; en diagnóstico se verifican las señales en terminales 15 y 1 de la bobina.",
+            modelos: [
+                "Volkswagen Golf / Jetta Digifant",
+                "Volkswagen Passat Digifant",
+                "Motores VW con ECU Digifant"
+            ],
+            notas: "En las pruebas del sistema Digifant se revisa voltaje en terminal 15 de la bobina, pulsación en terminal 1 y funcionamiento del Hall sender durante el arranque.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva de la bobina con ignición activada" },
+                { nombre: "1", significado: "Terminal de conmutación / pulso de encendido en la bobina" },
+                { nombre: "HALL", significado: "Señal del Hall sender usada por la ECU para referencia de encendido" },
+                { nombre: "ECU", significado: "Unidad de control Digifant que procesa la señal y gobierna el encendido" },
+                { nombre: "GND", significado: "Masa o tierra del sistema" }
+            ]
+        }
+    ]
+},
+
+{
+    marca: "Hyundai",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Hyundai con distribuidor y módulo igniter",
+            concepto: "Sistema Hyundai con distribuidor donde el módulo de encendido (igniter) recibe señal del sensor Hall o inductivo y controla el negativo de la bobina.",
+            modelos: [
+                "Hyundai Excel",
+                "Hyundai Accent antiguos",
+                "Motores G4EK, G4EH"
+            ],
+            notas: "Hyundai utilizó sistemas derivados de Mitsubishi, con distribuidor e igniter separado o integrado.",
+            terminales: [
+                { nombre: "IG SW", significado: "Alimentación desde switch de encendido" },
+                { nombre: "COIL (-)", significado: "Salida hacia el negativo de la bobina" },
+                { nombre: "PICKUP", significado: "Señal del sensor del distribuidor" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Hyundai DIS / ECU control directo",
+            concepto: "Sistema sin distribuidor donde la ECU controla directamente bobinas dobles o individuales usando sensores CKP y CMP.",
+            modelos: [
+                "Hyundai Elantra",
+                "Hyundai Tucson",
+                "Motores Gamma, Beta II"
+            ],
+            notas: "En Hyundai moderno la ECU controla directamente las bobinas sin módulo independiente.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde la ECU" },
+                { nombre: "GND", significado: "Tierra de la bobina" },
+                { nombre: "FEEDBACK", significado: "Señal de retorno del encendido (según sistema)" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Kia",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Kia con distribuidor y módulo igniter (licencia Mazda/Mitsubishi)",
+            concepto: "Sistema Kia con distribuidor similar a Mazda/Mitsubishi, donde el módulo recibe señal del captador y conmuta la bobina.",
+            modelos: [
+                "Kia Pride",
+                "Kia Sephia",
+                "Motores B3, B5"
+            ],
+            notas: "Muchos sistemas Kia antiguos son derivados de Mazda, por lo que comparten arquitectura de módulo y distribuidor.",
+            terminales: [
+                { nombre: "B", significado: "Alimentación positiva del módulo" },
+                { nombre: "C", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "G", significado: "Señal del captador del distribuidor" },
+                { nombre: "E", significado: "Tierra del módulo" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Kia COP / ECU control directo",
+            concepto: "Sistema moderno Kia con bobinas individuales controladas directamente por la ECU mediante sensores CKP y CMP.",
+            modelos: [
+                "Kia Rio",
+                "Kia Sportage",
+                "Motores Gamma, Theta"
+            ],
+            notas: "Kia moderno comparte tecnología con Hyundai, con control directo de bobinas desde la ECU.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "TRIG", significado: "Señal de disparo desde la ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "RETURN", significado: "Señal de retorno o monitoreo del encendido" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Suzuki",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Suzuki distribuidor con módulo integrado",
+            concepto: "Sistema Suzuki con distribuidor que incorpora módulo de encendido interno. Usa sensor inductivo para generar señal y controlar la bobina.",
+            modelos: [
+                "Suzuki Swift antiguo",
+                "Suzuki Samurai",
+                "Motores G10, G13"
+            ],
+            notas: "Suzuki utiliza módulos compactos dentro del distribuidor con captador inductivo.",
+            terminales: [
+                { nombre: "IG+", significado: "Alimentación positiva del sistema" },
+                { nombre: "IG-", significado: "Salida hacia el negativo de la bobina" },
+                { nombre: "PICKUP", significado: "Señal del sensor del distribuidor" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Suzuki DIS / ECU control directo",
+            concepto: "Sistema moderno Suzuki sin distribuidor donde la ECU controla directamente las bobinas mediante sensores CKP y CMP.",
+            modelos: [
+                "Suzuki Swift moderno",
+                "Suzuki Vitara",
+                "Motores M13A, K-series"
+            ],
+            notas: "En Suzuki moderno la ECU controla el encendido directamente, sin módulo externo.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde la ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SIGNAL", significado: "Señal de control del encendido" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Subaru",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Subaru distribuidor con módulo Hitachi",
+            concepto: "Sistema Subaru con distribuidor y módulo de encendido integrado tipo Hitachi. El sensor interno genera señal y el módulo conmuta la bobina.",
+            modelos: [
+                "Subaru Justy",
+                "Subaru Legacy antiguos",
+                "Motores EA82"
+            ],
+            notas: "Subaru utilizó módulos tipo Hitachi similares a Nissan en sistemas antiguos con distribuidor.",
+            terminales: [
+                { nombre: "B", significado: "Alimentación positiva del módulo (12V)" },
+                { nombre: "C", significado: "Salida hacia el negativo de la bobina" },
+                { nombre: "E", significado: "Masa o tierra del módulo" },
+                { nombre: "P", significado: "Señal del captador del distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Subaru DIS (coil pack) control ECU",
+            concepto: "Sistema sin distribuidor donde la ECU controla bobinas dobles (chispa perdida) usando sensores CKP y CMP.",
+            modelos: [
+                "Subaru Impreza",
+                "Subaru Forester",
+                "Motores EJ20, EJ25"
+            ],
+            notas: "Subaru usa coil pack de chispa perdida controlado directamente por la ECU.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "TRIG 1", significado: "Señal de disparo bobina 1 desde ECU" },
+                { nombre: "TRIG 2", significado: "Señal de disparo bobina 2 desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        }
+    ]
+},
+{
+    marca: "BMW",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "BMW Bosch EZK / Motronic temprano con módulo de encendido",
+            concepto: "Sistema BMW con módulo Bosch separado donde la ECU envía señal de disparo y el módulo controla la bobina.",
+            modelos: [
+                "BMW E30",
+                "BMW E34",
+                "Motores M20, M30"
+            ],
+            notas: "BMW utilizó módulos Bosch EZK con ECU Motronic en sistemas tempranos.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva desde ignición" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "TD", significado: "Señal de tacómetro" },
+                { nombre: "GND", significado: "Masa del módulo" },
+                { nombre: "TRIG", significado: "Señal de disparo desde ECU" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "BMW DME con bobinas individuales (COP)",
+            concepto: "Sistema moderno BMW donde la ECU DME controla directamente cada bobina individual sin módulo externo.",
+            modelos: [
+                "BMW E46",
+                "BMW E90",
+                "Motores N42, N46, N52"
+            ],
+            notas: "Las bobinas BMW reciben alimentación constante y señal de control directa de la DME.",
+            terminales: [
+                { nombre: "KL15", significado: "Alimentación positiva bajo llave" },
+                { nombre: "DME TRIG", significado: "Señal de disparo desde la ECU (DME)" },
+                { nombre: "GND", significado: "Tierra de la bobina" },
+                { nombre: "SHIELD", significado: "Blindaje o referencia de señal" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Mercedes",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Mercedes EZL / TSZ con módulo Bosch",
+            concepto: "Sistema Mercedes con módulo Bosch EZL donde la ECU o unidad de control envía señal al módulo que controla la bobina.",
+            modelos: [
+                "Mercedes W201",
+                "Mercedes W124",
+                "Motores M102, M103"
+            ],
+            notas: "El sistema EZL utiliza sensores de posición y módulo Bosch para controlar el encendido.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva del sistema" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "TD", significado: "Señal para tacómetro" },
+                { nombre: "GND", significado: "Masa del módulo" },
+                { nombre: "INPUT", significado: "Señal de disparo desde unidad de control" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Mercedes ME / ECU con bobinas individuales",
+            concepto: "Sistema moderno Mercedes donde la ECU (ME) controla directamente las bobinas de encendido sin módulo externo.",
+            modelos: [
+                "Mercedes Clase C",
+                "Mercedes Clase E",
+                "Motores M271, M272"
+            ],
+            notas: "Mercedes moderno utiliza control directo de bobinas con ECU ME.",
+            terminales: [
+                { nombre: "KL15", significado: "Alimentación positiva bajo llave" },
+                { nombre: "ME TRIG", significado: "Señal de disparo desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SIGNAL", significado: "Señal de control del encendido" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Audi",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Audi Bosch TSZ-H / TSZ-I",
+            concepto: "Sistema de encendido transistorizado Bosch con sensor Hall en distribuidor. El módulo controla la conmutación del primario de la bobina.",
+            modelos: [
+                "Audi 80",
+                "Audi 100",
+                "Motores antiguos VW/Audi"
+            ],
+            notas: "Sistema Bosch TSZ con distribuidor y módulo separado, ampliamente usado en grupo VAG.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva desde ignición" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "31", significado: "Masa o tierra del sistema" },
+                { nombre: "TD", significado: "Señal para tacómetro" },
+                { nombre: "HALL", significado: "Señal del sensor Hall del distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Audi Motronic / bobinas control ECU",
+            concepto: "Sistema moderno Audi donde la ECU controla directamente las bobinas de encendido usando sensores CKP y CMP.",
+            modelos: [
+                "Audi A3",
+                "Audi A4",
+                "Motores TFSI"
+            ],
+            notas: "Las bobinas reciben alimentación constante y señal de disparo directa desde la ECU Bosch Motronic.",
+            terminales: [
+                { nombre: "KL15", significado: "Alimentación positiva bajo llave" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SHIELD", significado: "Blindaje o referencia de señal" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Peugeot",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Peugeot Bosch / Sagem con distribuidor",
+            concepto: "Sistema de encendido con distribuidor y módulo externo donde el captador genera la señal para conmutar la bobina.",
+            modelos: [
+                "Peugeot 205",
+                "Peugeot 306",
+                "Motores TU antiguos"
+            ],
+            notas: "Peugeot utilizó sistemas Bosch y Sagem en encendidos con distribuidor.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva del sistema" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "31", significado: "Masa del sistema" },
+                { nombre: "PICKUP", significado: "Señal del sensor del distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Peugeot Sagem / Valeo bobina doble (DIS)",
+            concepto: "Sistema sin distribuidor donde la ECU controla bobina doble (chispa perdida) mediante sensores CKP y CMP.",
+            modelos: [
+                "Peugeot 206",
+                "Peugeot 307",
+                "Motores TU5, EW"
+            ],
+            notas: "Sistema DIS con bobina doble controlada directamente por ECU.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG A", significado: "Señal de disparo bobina A" },
+                { nombre: "ECU TRIG B", significado: "Señal de disparo bobina B" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Renault",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Renault Bendix / Bosch con distribuidor",
+            concepto: "Sistema de encendido con distribuidor y módulo electrónico donde el captador genera señal para controlar la bobina.",
+            modelos: [
+                "Renault 9",
+                "Renault 11",
+                "Motores antiguos C1J"
+            ],
+            notas: "Renault utilizó sistemas Bendix y Bosch en encendidos con distribuidor.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva desde ignición" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "31", significado: "Masa del sistema" },
+                { nombre: "PICKUP", significado: "Señal del captador del distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Renault Sagem / bobina individual (COP)",
+            concepto: "Sistema moderno Renault donde la ECU controla directamente las bobinas individuales sin módulo externo.",
+            modelos: [
+                "Renault Clio",
+                "Renault Megane",
+                "Motores K4M, F4R"
+            ],
+            notas: "Sistema con bobinas individuales controladas por ECU Sagem.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SIGNAL", significado: "Señal de control del encendido" }
+            ]
+        }
+    ]
+},{
+    marca: "Fiat",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Fiat Magneti Marelli con distribuidor",
+            concepto: "Sistema de encendido con distribuidor y módulo Marelli donde el captador inductivo genera señal para controlar la bobina.",
+            modelos: [
+                "Fiat Uno",
+                "Fiat Premio",
+                "Motores FIRE antiguos"
+            ],
+            notas: "Fiat utilizó sistemas Magneti Marelli con distribuidor y módulo externo.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva desde ignición" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "31", significado: "Masa del sistema" },
+                { nombre: "PICKUP", significado: "Señal del captador inductivo del distribuidor" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Fiat IAW (Magneti Marelli) DIS / bobina doble",
+            concepto: "Sistema sin distribuidor donde la ECU controla bobina doble (chispa perdida) mediante sensores CKP y CMP.",
+            modelos: [
+                "Fiat Palio",
+                "Fiat Siena",
+                "Motores FIRE modernos"
+            ],
+            notas: "Sistema Magneti Marelli IAW con control directo de encendido desde ECU.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG A", significado: "Señal de disparo bobina A" },
+                { nombre: "ECU TRIG B", significado: "Señal de disparo bobina B" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Jeep",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Jeep AMC / Chrysler con distribuidor e igniter",
+            concepto: "Sistema Jeep con distribuidor donde el módulo controla la bobina usando señal del captador magnético.",
+            modelos: [
+                "Jeep Cherokee XJ",
+                "Jeep Wrangler antiguos",
+                "Motores 4.0L AMC"
+            ],
+            notas: "Sistema basado en tecnología Chrysler con módulo separado y distribuidor.",
+            terminales: [
+                { nombre: "IGN", significado: "Alimentación positiva desde ignición" },
+                { nombre: "COIL-", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "PICKUP", significado: "Señal del captador del distribuidor" },
+                { nombre: "GND", significado: "Masa del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Jeep DIS / ECU (PCM) control directo",
+            concepto: "Sistema sin distribuidor donde la PCM controla bobina tipo coil pack usando sensores CKP y CMP.",
+            modelos: [
+                "Jeep Grand Cherokee",
+                "Jeep Liberty",
+                "Motores 3.7L, 4.7L"
+            ],
+            notas: "Sistema Chrysler con control directo de encendido desde PCM.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "PCM TRIG 1", significado: "Señal de disparo bobina 1" },
+                { nombre: "PCM TRIG 2", significado: "Señal de disparo bobina 2" },
+                { nombre: "GND", significado: "Tierra del sistema" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Dodge",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Dodge Chrysler ECU + módulo de encendido (ignition control module)",
+            concepto: "Sistema Chrysler con distribuidor y módulo de encendido donde la ECU y el módulo trabajan juntos para controlar la chispa.",
+            modelos: [
+                "Dodge Caravan antiguos",
+                "Dodge Dakota",
+                "Motores V6/V8 antiguos"
+            ],
+            notas: "Sistema Chrysler con módulo separado y señal de control desde ECU.",
+            terminales: [
+                { nombre: "IGN", significado: "Alimentación positiva del sistema" },
+                { nombre: "COIL-", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "PICKUP", significado: "Señal del captador del distribuidor" },
+                { nombre: "GND", significado: "Masa del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Dodge COP / PCM control directo",
+            concepto: "Sistema moderno Dodge donde la PCM controla directamente las bobinas individuales sin módulo externo.",
+            modelos: [
+                "Dodge Charger",
+                "Dodge Ram",
+                "Motores HEMI"
+            ],
+            notas: "Sistema con control directo de bobinas desde PCM Chrysler.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "PCM TRIG", significado: "Señal de disparo desde PCM" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SIGNAL", significado: "Señal de control del encendido" }
+            ]
+        }
+    ]
+},
+            {
+    marca: "Chrysler",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Chrysler ECU + módulo de encendido (SMEC/SBEC)",
+            concepto: "Sistema Chrysler con distribuidor donde el módulo de encendido trabaja junto con la ECU para controlar la bobina.",
+            modelos: [
+                "Chrysler LeBaron",
+                "Chrysler New Yorker",
+                "Motores 2.2L, 3.0L antiguos"
+            ],
+            notas: "En sistemas Chrysler antiguos el módulo y la ECU trabajan juntos para generar la chispa.",
+            terminales: [
+                { nombre: "IGN", significado: "Alimentación positiva desde ignición" },
+                { nombre: "COIL-", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "PICKUP", significado: "Señal del captador del distribuidor" },
+                { nombre: "GND", significado: "Masa del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Chrysler PCM control directo (coil pack / COP)",
+            concepto: "Sistema moderno donde la PCM controla directamente las bobinas de encendido sin módulo externo.",
+            modelos: [
+                "Chrysler 300",
+                "Chrysler PT Cruiser",
+                "Motores 2.4L, 3.6L"
+            ],
+            notas: "Sistema Chrysler con control directo desde PCM usando sensores CKP y CMP.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "PCM TRIG", significado: "Señal de disparo desde PCM" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "RETURN", significado: "Señal de retorno o monitoreo" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Volvo",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Volvo Bosch EZK con módulo de encendido",
+            concepto: "Sistema Bosch EZK con módulo separado que controla la bobina a partir de señales del distribuidor o sensor de posición.",
+            modelos: [
+                "Volvo 240",
+                "Volvo 740",
+                "Motores B230"
+            ],
+            notas: "Sistema Bosch EZK ampliamente utilizado en Volvo con módulo externo.",
+            terminales: [
+                { nombre: "15", significado: "Alimentación positiva desde ignición" },
+                { nombre: "1", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "31", significado: "Masa del sistema" },
+                { nombre: "TD", significado: "Señal de tacómetro" },
+                { nombre: "EZK INPUT", significado: "Señal desde unidad de control EZK" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Volvo Motronic / bobinas control ECU",
+            concepto: "Sistema moderno Volvo donde la ECU controla directamente las bobinas de encendido.",
+            modelos: [
+                "Volvo S40",
+                "Volvo S60",
+                "Motores B4204, B5254"
+            ],
+            notas: "Sistema Bosch Motronic con control directo de bobinas.",
+            terminales: [
+                { nombre: "KL15", significado: "Alimentación positiva bajo llave" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SHIELD", significado: "Blindaje de señal" }
+            ]
+        }
+    ]
+},
+{
+    marca: "Rover",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Rover Lucas ignition system",
+            concepto: "Sistema de encendido con distribuidor y módulo Lucas donde el captador genera señal para controlar la bobina.",
+            modelos: [
+                "Land Rover Defender",
+                "Land Rover Discovery antiguos",
+                "Motores Rover V8"
+            ],
+            notas: "Sistema Lucas ampliamente usado en vehículos británicos.",
+            terminales: [
+                { nombre: "IGN", significado: "Alimentación positiva desde ignición" },
+                { nombre: "COIL-", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "PICKUP", significado: "Señal del captador del distribuidor" },
+                { nombre: "GND", significado: "Masa del sistema" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Land Rover Bosch Motronic / ECU control directo",
+            concepto: "Sistema moderno Land Rover donde la ECU controla directamente las bobinas sin módulo externo.",
+            modelos: [
+                "Land Rover Range Rover",
+                "Land Rover Discovery 3",
+                "Motores V8 modernos"
+            ],
+            notas: "Sistema Bosch con control directo desde ECU.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "SIGNAL", significado: "Señal de control del encendido" }
+            ]
+        }
+    ]
+},
+        {
+    marca: "Isuzu",
+    tipos: [
+        {
+            tipo: "Analógico",
+            sistema: "Isuzu con distribuidor y módulo ICM (Denso)",
+            concepto: "Sistema Isuzu con distribuidor donde el módulo ICM recibe señal del captador y conmuta el negativo de la bobina.",
+            modelos: [
+                "Isuzu Trooper",
+                "Isuzu Pickup",
+                "Motores 4ZD1, 4ZE1"
+            ],
+            notas: "Isuzu utilizó módulos tipo Denso con captador inductivo dentro del distribuidor.",
+            terminales: [
+                { nombre: "B", significado: "Alimentación positiva del módulo (12V)" },
+                { nombre: "C", significado: "Salida hacia negativo de la bobina" },
+                { nombre: "P", significado: "Señal del captador (pickup coil)" },
+                { nombre: "E", significado: "Masa o tierra del módulo" }
+            ]
+        },
+        {
+            tipo: "Digital",
+            sistema: "Isuzu DIS / ECU control directo",
+            concepto: "Sistema sin distribuidor donde la ECU controla directamente las bobinas mediante sensores CKP y CMP.",
+            modelos: [
+                "Isuzu D-Max",
+                "Isuzu Rodeo moderno",
+                "Motores 4JJ1"
+            ],
+            notas: "Sistema moderno con control directo desde ECU sin módulo independiente.",
+            terminales: [
+                { nombre: "B+", significado: "Alimentación positiva de la bobina" },
+                { nombre: "ECU TRIG", significado: "Señal de disparo desde ECU" },
+                { nombre: "GND", significado: "Tierra del sistema" },
+                { nombre: "RETURN", significado: "Señal de retorno o monitoreo" }
+            ]
+        }
+    ]
+},
+        
+        ];
+
+        let marcaSeleccionada = null;
+
+        function escaparSVG(texto) {
+            return encodeURIComponent(texto)
+                .replace(/'/g, "%27")
+                .replace(/"/g, "%22");
+        }
+
+        function normalizarNombreArchivo(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_+|_+$/g, "");
+        }
+
+        function obtenerRutaImagenFicha(marca, tipo) {
+            const marcaSlug = normalizarNombreArchivo(marca);
+            const tipoSlug = normalizarNombreArchivo(tipo);
+
+            return {
+                principal: `static/img/sistemas/${marcaSlug}_${tipoSlug}.png`,
+                respaldoMarca: `static/img/sistemas/${marcaSlug}.png`,
+                respaldoTipo: `static/img/sistemas/${tipoSlug}.png`,
+                fallback: `static/img/sistemas/default.png`
+            };
+        }
+
+        function actualizarImagenFicha(marca, tipo) {
+            const img = document.getElementById('ficha-imagen');
+            const chip = document.getElementById('ficha-imagen-chip');
+            if (!img) return;
+
+            const rutas = obtenerRutaImagenFicha(marca, tipo);
+            const secuencia = [rutas.principal, rutas.respaldoMarca, rutas.respaldoTipo, rutas.fallback];
+            let indice = 0;
+
+            img.alt = `Diagrama o foto técnica de ${marca} ${tipo}`;
+            chip.textContent = `${marca} · ${tipo}`;
+
+            img.onerror = () => {
+                indice += 1;
+                if (indice < secuencia.length) {
+                    img.src = secuencia[indice];
+                } else {
+                    img.onerror = null;
+                }
+            };
+
+            img.src = secuencia[indice];
+        }
+
+        function crearImagenMarca(nombre) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+                    <defs>
+                        <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#0f172a"/>
+                            <stop offset="55%" stop-color="#111827"/>
+                            <stop offset="100%" stop-color="#020617"/>
+                        </linearGradient>
+                        <linearGradient id="shine" x1="0" x2="1" y1="0" y2="0">
+                            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.05"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="640" height="360" fill="url(#bg)"/>
+                    <rect x="0" y="0" width="640" height="360" fill="url(#shine)"/>
+                    <g opacity="0.18" stroke="#22d3ee">
+                        <path d="M0 70 H640"/>
+                        <path d="M0 140 H640"/>
+                        <path d="M0 210 H640"/>
+                        <path d="M0 280 H640"/>
+                        <path d="M90 0 V360"/>
+                        <path d="M180 0 V360"/>
+                        <path d="M270 0 V360"/>
+                        <path d="M360 0 V360"/>
+                        <path d="M450 0 V360"/>
+                        <path d="M540 0 V360"/>
+                    </g>
+                    <g transform="translate(70 165)">
+                        <path d="M35 60 L78 18 H215 C262 18 311 30 355 52 L426 52 C457 52 483 75 487 106 L496 148 H454 C450 125 430 108 406 108 C382 108 362 125 357 148 H176 C171 125 151 108 127 108 C103 108 83 125 78 148 H38 C16 148 0 132 0 110 V93 C0 78 12 65 27 62 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="5"/>
+                        <circle cx="127" cy="149" r="33" fill="#020617" stroke="#67e8f9" stroke-width="6"/>
+                        <circle cx="406" cy="149" r="33" fill="#020617" stroke="#67e8f9" stroke-width="6"/>
+                        <path d="M123 25 H221" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M240 25 H304" stroke="#67e8f9" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <text x="38" y="54" fill="#67e8f9" font-size="18" font-family="Arial, sans-serif" font-weight="700" letter-spacing="4">MÓDULO DE ENCENDIDO</text>
+                    <text x="38" y="325" fill="#e2e8f0" font-size="38" font-family="Arial, sans-serif" font-weight="700">${nombre.toUpperCase()} </text>
+                </svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${escaparSVG(svg)}`;
+        }
+
+        function renderMarcas(filtro = "") {
+            const contenedor = document.getElementById('contenedor-marcas');
+            contenedor.innerHTML = "";
+
+            const filtradas = marcas.filter(m =>
+                m.marca.toLowerCase().includes(filtro.toLowerCase())
+            );
+
+            filtradas.forEach((item, index) => {
+                const btn = document.createElement('button');
+                btn.className = "brand-card relative p-4 glass-card border border-slate-800 hover:border-cyan-500 transition-all group overflow-hidden text-left bg-slate-900/40 rounded-xl";
+                btn.onclick = () => abrirMarca(item);
+                btn.innerHTML = `
+                    <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan-500/50"></div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-cyan-500/50"></div>
+
+                    <span class="text-[9px] font-mono text-cyan-700 mb-3 block font-bold">MODULE_ID: 0x${(index + 1).toString(16).toUpperCase()}</span>
+
+                    <div class="brand-preview mb-4">
+                        <span class="brand-chip">Vista técnica</span>
+                        <img src="static/img/autos/${item.marca.toLowerCase()}.png" 
+                            alt="Imagen de ${item.marca}" 
+                            loading="lazy" />
+                    </div>
+
+                    <h3 class="text-xl font-black group-hover:text-cyan-400 uppercase tracking-tighter transition-colors font-scanner">${item.marca}</h3>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-[8px] text-slate-600 tracking-[0.2em] font-bold italic">SISTEMA OPERATIVO</span>
+                        <div class="px-2 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[9px] font-black rounded group-hover:bg-cyan-500 group-hover:text-slate-900 transition-all">
+                            ACCEDER
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(btn);
+            });
+
+            if (filtradas.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="col-span-full bg-slate-800 border border-slate-700 rounded-xl p-6 text-center">
+                        <p class="text-slate-400 uppercase font-bold text-sm">No se encontraron marcas</p>
+                    </div>
+                `;
+            }
+        }
+
+        function abrirMarca(marca) {
+            marcaSeleccionada = marca;
+            document.getElementById('vista-inicio').classList.add('hidden');
+            document.getElementById('seccion-teoria').classList.add('hidden');
+            document.getElementById('vista-marca').classList.remove('hidden');
+            document.getElementById('titulo-marca').innerText = marca.marca;
+
+            const contenedorTipos = document.getElementById('contenedor-tipos');
+            contenedorTipos.innerHTML = "";
+
+            marca.tipos.forEach(t => {
+                const colorClase = t.tipo === "Digital" ? "bg-emerald-600" : "bg-orange-500";
+
+                const btn = document.createElement('button');
+                btn.className = "relative overflow-hidden group bg-slate-900 border border-slate-700 p-6 rounded-xl hover:border-blue-500 transition-all text-left";
+                btn.onclick = () => abrirFicha(t);
+                btn.innerHTML = `
+                    <div class="absolute -right-4 -top-4 text-6xl opacity-5 group-hover:opacity-20 font-black uppercase tracking-tighter">${t.tipo[0]}</div>
+                    <h3 class="text-2xl font-black text-slate-100 mb-2 italic tracking-tighter">${t.tipo}</h3>
+                    <p class="text-xs text-slate-400 mb-4 uppercase font-bold tracking-widest leading-tight">${t.sistema}</p>
+                    <span class="inline-block py-2 px-4 ${colorClase} text-white text-[10px] font-black rounded uppercase shadow-lg">
+                        Analizar sistema
+                    </span>
+                `;
+                contenedorTipos.appendChild(btn);
+            });
+        }
+
+        function abrirFicha(tipo) {
+            document.getElementById('vista-marca').classList.add('hidden');
+            document.getElementById('vista-ficha').classList.remove('hidden');
+
+            document.getElementById('ficha-marca-nombre').innerText = marcaSeleccionada.marca;
+            document.getElementById('ficha-tipo-badge').innerText = `MODALIDAD: ${tipo.tipo}`;
+            document.getElementById('ficha-tipo-badge').className =
+                `inline-block mt-2 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest ${tipo.tipo === 'Digital' ? 'bg-emerald-500 text-emerald-950 shadow-lg shadow-emerald-900/20' : 'bg-orange-500 text-orange-950 shadow-lg shadow-orange-900/20'}`;
+
+            document.getElementById('ficha-concepto').innerText = tipo.concept || tipo.concepto;
+            document.getElementById('ficha-sistema').innerText = tipo.sistema;
+            document.getElementById('ficha-notas').innerText = tipo.notas;
+            document.getElementById('btn-volver-marca').innerText = `← VOLVER A ${marcaSeleccionada.marca}`;
+            actualizarImagenFicha(marcaSeleccionada.marca, tipo.tipo);
+
+            document.getElementById('ficha-modelos').innerHTML = tipo.modelos.map(m => `
+                <span class="px-2 py-1 bg-slate-900 border border-slate-700 rounded text-[9px] font-black text-slate-400 uppercase tracking-tighter">${m}</span>
+            `).join('');
+
+            document.getElementById('ficha-terminales').innerHTML = tipo.terminales.map(t => `
+                <div class="flex items-center gap-4 p-3 bg-slate-900/80 border border-slate-700 rounded-lg hover:border-blue-500/50 transition-colors">
+                    <div class="min-w-[110px] h-10 bg-slate-800 border-b-2 border-blue-500 rounded flex items-center justify-center font-black text-blue-400 text-sm shadow-inner">${t.nombre}</div>
+                    <p class="text-[11px] text-slate-300 font-bold uppercase tracking-tight leading-none">${t.significado}</p>
+                </div>
+            `).join('');
+        }
+
+        function volverInicio() {
+            document.getElementById('vista-inicio').classList.remove('hidden');
+            document.getElementById('seccion-teoria').classList.remove('hidden');
+            document.getElementById('vista-marca').classList.add('hidden');
+            document.getElementById('vista-ficha').classList.add('hidden');
+        }
+
+        function volverAMarca() {
+            document.getElementById('vista-ficha').classList.add('hidden');
+            document.getElementById('vista-marca').classList.remove('hidden');
+        }
+
+        document.getElementById('input-busqueda').addEventListener('input', (e) => {
+            renderMarcas(e.target.value);
+        });
+
+        renderMarcas();
+    </script>
+</body>
+</html>
